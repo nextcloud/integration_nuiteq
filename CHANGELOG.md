@@ -10,6 +10,31 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## 1.3.1 - 2026-11-30
+
+### Changed
+
+- Mark the app as deprecated: it is no longer maintained, and this is its last release
+- Load the admin client key only on the requests that read it, instead of on every request
+- Accept only the client key and the Stage URL on the admin settings endpoint
+- Highlight the open board in the navigation the standard way, which screen readers also announce
+- Update dependencies & translations
+
+### Fixed
+
+- Show the board names in the navigation and the names in the Talk sharing dialog, which were empty
+- Keep passwords hidden in a board you open and in the creation form after you revealed another board's password
+- Stop the connect button from spinning forever when Nextcloud cannot be reached
+- Tell the admin that the settings were not saved when the password confirmation is cancelled
+- Show a board again when its deletion fails, and open it again when its deletion fails or is undone
+- Do not bring back a deleted board when undo is pressed after the deletion was sent
+- Show the message after connecting in the user's language
+- Do not add, or report as created, a board when NUITEQ does not say which board it created
+- Show the board page instead of a server error when a user's own client key cannot be read, and offer to connect again in the personal settings
+- Show a reason in failure messages instead of the response body, a general message when a refusal gives no reason, and say when Nextcloud could not be reached
+- Show only NUITEQ's reason, not the request it refused, when NUITEQ refuses a login, or a board request with a status other than 403
+- Treat a board request that NUITEQ refuses with status 403 and no reason as failed, not as done, so such a deletion no longer takes the board off the list
+
 ## 1.3.0 - 2026-09-29
 
 ### Added
