@@ -11,8 +11,6 @@ OC.L10N.register(
     "Connected accounts" : "Ühendatud kasutajakontod",
     "NUITEQ Stage whiteboard integration" : "NUITEQ Stage'i tahvlite lõiming",
     "Nuiteq" : "Nuiteq",
-    "Quickly create and share NUITEQ Stage boards in Nextcloud" : "Võimalus Nextcloudis kiiresti luua ja jagada NUITEQ Stage'i tahvleid",
-    "NUITEQ Stage creates a natural interaction between participants in a Modern Meeting by merging the experience of creating together on a whiteboard and discussing in a video call and chat. Prepare and upload files and presentations, share them with others in the meeting. Designed for collaboration first to engage team members - NUITEQ Stage is safe, easy and efficient to use.\n\nThis app provides a simple interface to list, create and share NUITEQ Stage whiteboards." : "NUITEQ Stage loob kaasaegse koosoleku osalejate vahel loomuliku suhtluse, ühendades ühise loomiskogemuse tahvlil ning arutelu videokõnes ja vestluses. Valmista ette ja laadi üles failid ja esitlused ning jaga neid koosolekul osalejatega. NUITEQ Stage on loodud eelkõige koostööks, et kaasata meeskonnaliikmeid - see on kasutamisel turvaline, lihtne ja tõhus.\n\nSee rakendus pakub lihtsat kasutajaliidest NUITEQ Stage’i tahvlite loendi kuvamiseks, loomiseks ja jagamiseks.",
     "NUITEQ did not answer with a list of boards" : "NUITEQi vastuse polnud tahvlite loendit",
     "Failed to get boards" : "Tahvlite tuvastamine ei õnnestunud",
     "New board was created in NUITEQ stage" : "Uus tahvel on loodud NUITEQ stage'is",

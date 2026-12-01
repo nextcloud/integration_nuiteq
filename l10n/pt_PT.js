@@ -8,8 +8,6 @@ OC.L10N.register(
     "Connected accounts" : "Contas conectadas",
     "NUITEQ Stage whiteboard integration" : "Integração do quadro branco NUITEQ Stage",
     "Nuiteq" : "Nuiteq",
-    "Quickly create and share NUITEQ Stage boards in Nextcloud" : "Crie e compartilhe rapidamente quadros brancos NUITEQ Stage no Nextcloud",
-    "NUITEQ Stage creates a natural interaction between participants in a Modern Meeting by merging the experience of creating together on a whiteboard and discussing in a video call and chat. Prepare and upload files and presentations, share them with others in the meeting. Designed for collaboration first to engage team members - NUITEQ Stage is safe, easy and efficient to use.\n\nThis app provides a simple interface to list, create and share NUITEQ Stage whiteboards." : "O NUITEQ Stage cria uma interação natural entre os participantes de uma Reunião Moderna, mesclando a experiência de criar juntos em um quadro branco e discutir em uma videochamada e bate-papo. Prepare e carregue arquivos e apresentações, compartilhe-os com outras pessoas na reunião. Projetado para colaboração primeiro para envolver os membros da equipe - NUITEQ Stage é seguro, fácil e eficiente de usar.\n\nEste aplicativo fornece uma interface simples para listar, criar e compartilhar quadros brancos do NUITEQ Stage.",
     "Failed to get boards" : "Falha ao obter quadros",
     "New board was created in NUITEQ stage" : "Novo quadro foi criado no NUITEQ Stage",
     "Failed to create new board" : "Falha ao criar novo quadro",

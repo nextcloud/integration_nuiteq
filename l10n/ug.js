@@ -8,8 +8,6 @@ OC.L10N.register(
     "Connected accounts" : "ئۇلانغان ھېساباتلار",
     "NUITEQ Stage whiteboard integration" : "NUITEQ باسقۇچلۇق ئاق دوسكا بىرلەشتۈرۈش",
     "Nuiteq" : "Nuiteq",
-    "Quickly create and share NUITEQ Stage boards in Nextcloud" : "Nextcloud دا NUITEQ سەھنە تاختىسىنى تېز قۇرالايسىز ۋە ئورتاقلىشىڭ",
-    "NUITEQ Stage creates a natural interaction between participants in a Modern Meeting by merging the experience of creating together on a whiteboard and discussing in a video call and chat. Prepare and upload files and presentations, share them with others in the meeting. Designed for collaboration first to engage team members - NUITEQ Stage is safe, easy and efficient to use.\n\nThis app provides a simple interface to list, create and share NUITEQ Stage whiteboards." : "NUITEQ سەھنىسى ئاق يىغىندا بىللە قۇرۇش تەجرىبىسىنى بىرلەشتۈرۈپ ، سىنلىق سۆزلىشىش ۋە پاراڭلىشىش ئارقىلىق زامانىۋى يىغىنغا قاتناشقۇچىلار ئارىسىدا تەبىئىي ئۆز-ئارا تەسىر پەيدا قىلىدۇ. ھۆججەت ۋە تونۇشتۇرۇشلارنى تەييارلاڭ ۋە يۈكلەڭ ، يىغىندا باشقىلار بىلەن ئورتاقلىشىڭ. گۇرۇپپا ئەزالىرىنى جەلپ قىلىش ئۈچۈن ئالدى بىلەن ھەمكارلىق ئۈچۈن لايىھەلەنگەن - NUITEQ سەھنىسى بىخەتەر ، ئىشلىتىش ئاسان ۋە ئۈنۈملۈك.\n\nبۇ ئەپ NUITEQ باسقۇچلۇق ئاق دوسكىلارنى تىزىش ، قۇرۇش ۋە ئورتاقلىشىش ئۈچۈن ئاددىي كۆرۈنمە يۈزى بىلەن تەمىنلەيدۇ.",
     "Failed to get boards" : "تاختاي ئالالمىدى",
     "New board was created in NUITEQ stage" : "NUITEQ باسقۇچىدا يېڭى تاختا قۇرۇلدى",
     "Failed to create new board" : "يېڭى تاختا قۇرالمىدى",

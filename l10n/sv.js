@@ -11,8 +11,6 @@ OC.L10N.register(
     "Connected accounts" : "Anslutna konton",
     "NUITEQ Stage whiteboard integration" : "Integrering av NUITEQ Stage-whiteboard",
     "Nuiteq" : "Nuiteq",
-    "Quickly create and share NUITEQ Stage boards in Nextcloud" : "Skapa och dela NUITEQ Stage-tavlor snabbt i Nextcloud",
-    "NUITEQ Stage creates a natural interaction between participants in a Modern Meeting by merging the experience of creating together on a whiteboard and discussing in a video call and chat. Prepare and upload files and presentations, share them with others in the meeting. Designed for collaboration first to engage team members - NUITEQ Stage is safe, easy and efficient to use.\n\nThis app provides a simple interface to list, create and share NUITEQ Stage whiteboards." : "NUITEQ Stage skapar en naturlig interaktion mellan deltagarna i ett modernt möte genom att kombinera gemensamt skapande på en whiteboard med diskussioner i videosamtal och chatt. Förbered och ladda upp filer och presentationer och dela dem med andra mötesdeltagare. NUITEQ Stage är utformat med samarbete i första rummet för att engagera teammedlemmarna och är säkert, enkelt och effektivt att använda.\n\nAppen tillhandahåller ett enkelt gränssnitt för att lista, skapa och dela NUITEQ Stage-whiteboardtavlor.",
     "NUITEQ did not answer with a list of boards" : "NUITEQ svarade inte med en lista över tavlor",
     "Failed to get boards" : "Det gick inte att hämta tavlor",
     "New board was created in NUITEQ stage" : "En ny tavla skapades i NUITEQ Stage",

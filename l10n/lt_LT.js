@@ -8,8 +8,6 @@ OC.L10N.register(
     "Connected accounts" : "Prijungtos paskyros",
     "NUITEQ Stage whiteboard integration" : "„NUITEQ Stage“ integracija su skaitmenine lenta",
     "Nuiteq" : "„Nuiteq“",
-    "Quickly create and share NUITEQ Stage boards in Nextcloud" : "Greitai kurkite ir bendrinkite „NUITEQ Stage“ lentas „Nextcloud“ sistemoje",
-    "NUITEQ Stage creates a natural interaction between participants in a Modern Meeting by merging the experience of creating together on a whiteboard and discussing in a video call and chat. Prepare and upload files and presentations, share them with others in the meeting. Designed for collaboration first to engage team members - NUITEQ Stage is safe, easy and efficient to use.\n\nThis app provides a simple interface to list, create and share NUITEQ Stage whiteboards." : "„NUITEQ Stage“ užtikrina natūralią dalyvių sąveiką šiuolaikiniame susitikime, sujungdama bendro kūrybinio darbo ant skaitmeninės lentos patirtį su diskusijomis vaizdo skambučio ir pokalbių metu. Paruoškite ir įkelkite failus bei pristatymus, dalinkitės jais su kitais susitikimo dalyviais. Sukurta pirmiausia bendradarbiavimui, siekiant įtraukti komandos narius – „NUITEQ Stage“ yra saugi, paprasta ir efektyvi naudoti.\n\nŠi programa siūlo paprastą sąsają, skirtą „NUITEQ Stage“ skaitmeninių lentų peržiūrai, kūrimui ir dalijimuisi.",
     "Failed to get boards" : "Nepavyko gauti lentų",
     "New board was created in NUITEQ stage" : "„NUITEQ Stage“ platformoje sukurta nauja lenta",
     "Failed to create new board" : "Nepavyko sukurti naujos lentos",

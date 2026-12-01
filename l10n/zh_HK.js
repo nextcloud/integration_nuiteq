@@ -11,8 +11,6 @@ OC.L10N.register(
     "Connected accounts" : "已連線的賬號",
     "NUITEQ Stage whiteboard integration" : "NUITEQ Stage 協作白板整合",
     "Nuiteq" : "Nuiteq",
-    "Quickly create and share NUITEQ Stage boards in Nextcloud" : "在 Nextcloud 中快速創建和分享 NUIEQ Stage  面板",
-    "NUITEQ Stage creates a natural interaction between participants in a Modern Meeting by merging the experience of creating together on a whiteboard and discussing in a video call and chat. Prepare and upload files and presentations, share them with others in the meeting. Designed for collaboration first to engage team members - NUITEQ Stage is safe, easy and efficient to use.\n\nThis app provides a simple interface to list, create and share NUITEQ Stage whiteboards." : "NUITEQ Stage 通過將在白板上一起創建以及在視頻通話和聊天中進行討論的體驗相結合，在現代會議的參與者之間創造了一種自然的互動。準備和上傳文件和演示文稿，與會議中的其他人共享。專為首先與團隊成員進行協作而設計 - NUIEQ Stage 使用起來安全、簡單且高效。\n\n此應用程式提供了一個簡單的界面來列出、創建和共享 NUIEQ Stage 白板。",
     "NUITEQ did not answer with a list of boards" : "NUITEQ 未有回傳白板清單",
     "Failed to get boards" : "擷取面板失敗",
     "New board was created in NUITEQ stage" : "在 NUIEQ Stage 中創建了新面板",

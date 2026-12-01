@@ -8,8 +8,6 @@ OC.L10N.register(
     "Connected accounts" : "Akaunti zilizounganishwa",
     "NUITEQ Stage whiteboard integration" : "Muunganisho wa ubao mweupe wa Hatua ya NUITEQ",
     "Nuiteq" : "Nuiteq",
-    "Quickly create and share NUITEQ Stage boards in Nextcloud" : "Unda na ushiriki bodi za Hatua za NUITEQ kwa haraka kwenye Nextcloud",
-    "NUITEQ Stage creates a natural interaction between participants in a Modern Meeting by merging the experience of creating together on a whiteboard and discussing in a video call and chat. Prepare and upload files and presentations, share them with others in the meeting. Designed for collaboration first to engage team members - NUITEQ Stage is safe, easy and efficient to use.\n\nThis app provides a simple interface to list, create and share NUITEQ Stage whiteboards." : "Hatua ya NUITEQ huunda mwingiliano wa asili kati ya washiriki katika Mkutano wa Kisasa kwa kuunganisha uzoefu wa kuunda pamoja kwenye ubao mweupe na kujadiliana katika Hangout ya Video na gumzo. Tayarisha na upakie faili na mawasilisho, yashiriki na wengine kwenye mkutano. Imeundwa kwa ajili ya ushirikiano kwanza ili kuwashirikisha wanachama wa timu - Hatua ya NUITEQ ni salama, ni rahisi na inafaa kutumia.\n\nProgramu hii hutoa kiolesura rahisi kuorodhesha, kuunda na kushiriki ubao mweupe wa Hatua ya NUITEQ.",
     "Failed to get boards" : "Imeshindwa kupata bodi",
     "New board was created in NUITEQ stage" : "Bodi mpya iliundwa katika hatua ya NUITEQ",
     "Failed to create new board" : "Imeshindwa kuunda bodi mpya",
