@@ -9,6 +9,7 @@ OC.L10N.register(
     "Enabled" : "Ingeschakeld",
     "Disabled" : "Uitgeschakeld",
     "Delete" : "Verwijder",
+    "Choose color" : "Kleur kiezen",
     "Cancel" : "Annuleren",
     "Create" : "Creëer",
     "Login" : "Inloggen",
