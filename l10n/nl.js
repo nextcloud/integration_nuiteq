@@ -4,6 +4,7 @@ OC.L10N.register(
     "Bad HTTP method" : "Foute HTTP methode",
     "Bad credentials" : "Foute inloggegevens",
     "Connected accounts" : "Verbonden accounts",
+    "Password confirmation is required to save these options" : "Wachtwoordbevestiging is nodig om deze opties op te slaan",
     "Public link copied!" : "Openbare link gekopieerd!",
     "Copy to clipboard" : "Kopiëren naar het klembord",
     "Enabled" : "Ingeschakeld",
