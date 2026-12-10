@@ -1,6 +1,7 @@
 OC.L10N.register(
     "integration_nuiteq",
     {
+    "Copy to clipboard" : "Kopiraj u ostavu",
     "Enabled" : "Uključeno",
     "Delete" : "Obriši",
     "Cancel" : "Otkaži",
