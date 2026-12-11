@@ -63,6 +63,7 @@ OC.L10N.register(
     "Groups" : "المجموعات",
     "Send" : "إرسال",
     "Board name" : "اسم اللوح",
+    "The server answered {status}" : "أجاب الخادم بـ {status}",
     "board name" : "اسم اللوحة",
     "New board" : "لوحة جديدة"
 },
