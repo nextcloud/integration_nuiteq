@@ -10,6 +10,7 @@ OC.L10N.register(
     "Enabled" : "已启用",
     "Disabled" : "已禁用",
     "Delete" : "删除",
+    "Choose color" : "选择颜色",
     "Cancel" : "取消",
     "Create" : "创建",
     "Login" : "登录",
