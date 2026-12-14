@@ -3,6 +3,8 @@ OC.L10N.register(
     {
     "Bad HTTP method" : "Foute HTTP methode",
     "Bad credentials" : "Foute inloggegevens",
+    "Invalid response" : "Ongeldige reactie",
+    "Invalid credentials" : "Ongeldige inloggegevens",
     "Connected accounts" : "Verbonden accounts",
     "{name} deleted" : "{name} verwijderd",
     "Password confirmation is required to save these options" : "Wachtwoordbevestiging is nodig om deze opties op te slaan",
