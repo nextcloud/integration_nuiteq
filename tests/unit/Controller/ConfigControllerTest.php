@@ -7,6 +7,8 @@
 
 namespace OCA\Nuiteq\Tests;
 
+use OCA\Nuiteq\AuditLog\AuditLogger;
+use OCA\Nuiteq\AuditLog\Operation;
 use OCA\Nuiteq\Controller\ConfigController;
 use OCA\Nuiteq\Service\NuiteqAPIService;
 use OCP\AppFramework\Http;
@@ -15,6 +17,7 @@ use OCP\IConfig;
 use OCP\IRequest;
 use OCP\Security\ICrypto;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 class ConfigControllerTest extends TestCase {
@@ -22,6 +25,8 @@ class ConfigControllerTest extends TestCase {
 	private IAppConfig $appConfig;
 	private IConfig $config;
 	private ICrypto $crypto;
+	private NuiteqAPIService&MockObject $nuiteqAPIService;
+	private AuditLogger&MockObject $auditLogger;
 	private ConfigController $controller;
 
 	public function setUp(): void {
@@ -37,13 +42,17 @@ class ConfigControllerTest extends TestCase {
 		$this->crypto = $this->createMock(ICrypto::class);
 		$this->crypto->method('encrypt')->willReturnCallback(fn ($value) => 'encrypted(' . $value . ')');
 
+		$this->nuiteqAPIService = $this->createMock(NuiteqAPIService::class);
+		$this->auditLogger = $this->createMock(AuditLogger::class);
+
 		$this->controller = new ConfigController(
 			'integration_nuiteq',
 			$this->createMock(IRequest::class),
 			$this->appConfig,
 			$this->config,
-			$this->createMock(NuiteqAPIService::class),
+			$this->nuiteqAPIService,
 			$this->crypto,
+			$this->auditLogger,
 			'admin',
 		);
 	}
@@ -245,5 +254,119 @@ class ConfigControllerTest extends TestCase {
 		$this->controller->setConfig(['client_key' => 'dummySecret', 'base_url' => 'https://b.example']);
 
 		$this->assertSame(['base_url' => 'https://b.example'], $stored);
+	}
+
+	public function testSavedAdminSettingsAreLoggedByName(): void {
+		$this->auditLogger->expects($this->once())
+			->method('log')
+			->with(
+				Operation::AdminConfigUpdated,
+				'NUITEQ Stage admin settings changed: %s',
+				['changedKeys' => 'base_url, client_key'],
+			);
+
+		$this->controller->setAdminConfig(['base_url' => 'https://stage.example.com', 'client_key' => 'a-real-key']);
+	}
+
+	public function testTheAdminPlaceholderSecretIsNotLoggedAsChanged(): void {
+		$this->auditLogger->expects($this->once())
+			->method('log')
+			->with(Operation::AdminConfigUpdated, $this->anything(), ['changedKeys' => 'base_url']);
+
+		$this->controller->setAdminConfig(['base_url' => 'https://stage.example.com', 'client_key' => 'dummySecret']);
+	}
+
+	public function testAdminSettingsNotSavedAreNotLogged(): void {
+		$this->auditLogger->expects($this->never())->method('log');
+
+		$this->controller->setAdminConfig(['client_key' => 'dummySecret']);
+		$this->controller->setAdminConfig(['base_url' => 'https://stage.example.com', 'installed_version' => '1.3.0']);
+		$this->controller->setAdminConfig(['base_url' => null]);
+	}
+
+	public function testAConnectIsLoggedWithoutThePassword(): void {
+		$this->config->method('getUserValue')->willReturn('https://b.example');
+		$this->nuiteqAPIService->method('login')
+			->with('admin', 'stage-user', 'stage-password')
+			->willReturn(['apiKey' => 'the-api-key']);
+		$this->nuiteqAPIService->method('getBaseUrl')
+			->with('admin')
+			->willReturn('https://b.example');
+		$this->auditLogger->expects($this->once())
+			->method('log')
+			->with(
+				Operation::AccountConnected,
+				'User %s connected the NUITEQ Stage account %s at %s',
+				['userId' => 'admin', 'nuiteqLogin' => 'stage-user', 'baseUrl' => 'https://b.example'],
+			);
+
+		$response = $this->controller->setConfig(['base_url' => 'https://b.example', 'login' => 'stage-user', 'password' => 'stage-password']);
+
+		$this->assertSame(Http::STATUS_OK, $response->getStatus());
+	}
+
+	public function testAFailedConnectIsNotLogged(): void {
+		$this->config->method('getUserValue')->willReturn('https://b.example');
+		$this->nuiteqAPIService->method('login')->willReturn(['error' => 'Invalid credentials']);
+		$this->auditLogger->expects($this->never())->method('log');
+
+		$response = $this->controller->setConfig(['base_url' => 'https://b.example', 'login' => 'stage-user', 'password' => 'wrong']);
+
+		$this->assertSame(Http::STATUS_BAD_REQUEST, $response->getStatus());
+	}
+
+	public function testAChangedStageUrlIsLoggedWithTheNewUrl(): void {
+		$this->config->method('getUserValue')
+			->with('admin', 'integration_nuiteq', 'base_url')
+			->willReturn('https://a.example');
+		$this->config->expects($this->once())
+			->method('setUserValue')
+			->with('admin', 'integration_nuiteq', 'base_url', 'https://b.example');
+		$this->auditLogger->expects($this->once())
+			->method('log')
+			->with(
+				Operation::UserConfigUpdated,
+				'User %s changed their NUITEQ Stage URL to %s',
+				['userId' => 'admin', 'baseUrl' => 'https://b.example'],
+			);
+
+		$this->controller->setConfig(['base_url' => 'https://b.example']);
+	}
+
+	public function testAClearedStageUrlIsLogged(): void {
+		$this->config->method('getUserValue')->willReturn('https://a.example');
+		$this->auditLogger->expects($this->once())
+			->method('log')
+			->with(Operation::UserConfigUpdated, $this->anything(), ['userId' => 'admin', 'baseUrl' => '']);
+
+		$this->controller->setConfig(['base_url' => '']);
+	}
+
+	public function testAStageUrlChangedOnConnectIsLoggedBeforeTheConnect(): void {
+		$this->config->method('getUserValue')->willReturn('https://a.example');
+		$this->nuiteqAPIService->method('login')->willReturn(['apiKey' => 'the-api-key']);
+		$this->nuiteqAPIService->method('getBaseUrl')->willReturn('https://b.example');
+		$logged = [];
+		$this->auditLogger->expects($this->exactly(2))
+			->method('log')
+			->willReturnCallback(function (Operation $operation, string $message, array $parameters) use (&$logged): void {
+				$logged[] = [$operation, $parameters];
+			});
+
+		$this->controller->setConfig(['base_url' => 'https://b.example', 'login' => 'stage-user', 'password' => 'stage-password']);
+
+		$this->assertSame([
+			[Operation::UserConfigUpdated, ['userId' => 'admin', 'baseUrl' => 'https://b.example']],
+			[Operation::AccountConnected, ['userId' => 'admin', 'nuiteqLogin' => 'stage-user', 'baseUrl' => 'https://b.example']],
+		], $logged);
+	}
+
+	public function testOtherPersonalSettingsAreNotLogged(): void {
+		$this->config->method('getUserValue')->willReturn('https://b.example');
+		$this->auditLogger->expects($this->never())->method('log');
+
+		// the settings page saves the unchanged Stage URL with every key it autosaves
+		$this->controller->setConfig(['base_url' => 'https://b.example', 'client_key' => 'a-real-key']);
+		$this->controller->setConfig(['api_key' => '']);
 	}
 }

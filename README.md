@@ -15,6 +15,16 @@ Prepare and upload files and presentations, share them with others in the meetin
 This app provides a simple interface in Nextcloud where you can connect to your NUITEQ account,
 manage your boards and share board links to Nextcloud Talk conversations.
 
+## Audit log
+
+With the Auditing / Logging app (`admin_audit`) enabled, these actions are written to the audit log:
+
+| Operation | Logged when |
+| --- | --- |
+| `integration_nuiteq.account.connected` | A user connects their NUITEQ Stage account (the NUITEQ login and Stage URL are logged, not the password or API key) |
+| `integration_nuiteq.admin_config.updated` | An admin changes the NUITEQ Stage client key or Stage URL (setting names are logged, not their values) |
+| `integration_nuiteq.user_config.updated` | A user changes their own NUITEQ Stage URL (the new URL is logged) |
+
 ## 🛠️ State of maintenance
 
 This app is deprecated and no longer maintained. See the notice at the top.

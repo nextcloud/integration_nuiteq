@@ -8,6 +8,8 @@
 namespace OCA\Nuiteq\Controller;
 
 use OCA\Nuiteq\AppInfo\Application;
+use OCA\Nuiteq\AuditLog\AuditLogger;
+use OCA\Nuiteq\AuditLog\Operation;
 use OCA\Nuiteq\Service\NuiteqAPIService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -27,6 +29,7 @@ class ConfigController extends Controller {
 		private IConfig $config,
 		private NuiteqAPIService $nuiteqAPIService,
 		private ICrypto $crypto,
+		private AuditLogger $auditLogger,
 		private ?string $userId,
 	) {
 		parent::__construct($appName, $request);
@@ -41,11 +44,15 @@ class ConfigController extends Controller {
 	 */
 	public function setConfig(array $values): DataResponse {
 		if (isset($values['base_url'], $values['login'], $values['password'])) {
-			$this->config->setUserValue($this->userId, Application::APP_ID, 'base_url', $values['base_url']);
+			$this->setBaseUrl($values['base_url']);
 			return $this->loginWithCredentials($values['login'], $values['password']);
 		}
 
 		foreach ($values as $key => $value) {
+			if ($key === 'base_url') {
+				$this->setBaseUrl($value);
+				continue;
+			}
 			if (in_array($key, ['client_key']) && $value !== '') {
 				if ($value === 'dummySecret') {
 					continue;
@@ -76,6 +83,7 @@ class ConfigController extends Controller {
 				return new DataResponse(['error' => 'The admin setting ' . $key . ' must be a string'], Http::STATUS_BAD_REQUEST);
 			}
 		}
+		$changedKeys = [];
 		foreach ($values as $key => $value) {
 			if (in_array($key, ['client_key']) && $value !== '') {
 				if ($value === 'dummySecret') {
@@ -87,6 +95,14 @@ class ConfigController extends Controller {
 			// the client key is read only by this app's own settings and requests,
 			// base_url on every page
 			$this->appConfig->setAppValueString($key, $value, lazy: $key === 'client_key');
+			$changedKeys[] = $key;
+		}
+		if ($changedKeys !== []) {
+			$this->auditLogger->log(
+				Operation::AdminConfigUpdated,
+				'NUITEQ Stage admin settings changed: %s',
+				['changedKeys' => implode(', ', $changedKeys)],
+			);
 		}
 		return new DataResponse('');
 	}
@@ -96,6 +112,15 @@ class ConfigController extends Controller {
 		if (isset($result['apiKey'])) {
 			$this->config->setUserValue($this->userId, Application::APP_ID, 'api_key', $result['apiKey']);
 			$this->config->setUserValue($this->userId, Application::APP_ID, 'user_name', $login);
+			$this->auditLogger->log(
+				Operation::AccountConnected,
+				'User %s connected the NUITEQ Stage account %s at %s',
+				[
+					'userId' => $this->userId,
+					'nuiteqLogin' => $login,
+					'baseUrl' => $this->nuiteqAPIService->getBaseUrl($this->userId),
+				],
+			);
 			return new DataResponse([
 				'user_name' => $login,
 			]);
@@ -103,5 +128,20 @@ class ConfigController extends Controller {
 		return new DataResponse([
 			'error' => $result['error'] ?? 'unknown error',
 		], Http::STATUS_BAD_REQUEST);
+	}
+
+	/**
+	 * Store the user's Stage URL, which their requests to NUITEQ are sent to
+	 */
+	private function setBaseUrl(mixed $baseUrl): void {
+		$previous = $this->config->getUserValue($this->userId, Application::APP_ID, 'base_url');
+		$this->config->setUserValue($this->userId, Application::APP_ID, 'base_url', $baseUrl);
+		if ((string)$baseUrl !== $previous) {
+			$this->auditLogger->log(
+				Operation::UserConfigUpdated,
+				'User %s changed their NUITEQ Stage URL to %s',
+				['userId' => $this->userId ?? '', 'baseUrl' => (string)$baseUrl],
+			);
+		}
 	}
 }
